@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>JavaScript example</title></head>
+<body>
+
+<style>body{font-family:Arial,sans-serif;margin:10px} input{padding:5px;margin:3px 0}
+ .err{color:#b91c1c;font-weight:bold}.ok{color:#15803d;font-weight:bold} li{cursor:pointer}</style>
+<form id="reg" novalidate>
+  <div><label>Username (3+ characters) <input id="u"></label></div>
+  <div><label>Email <input id="m"></label></div>
+  <div><label>Age (16 to 99) <input id="a" type="number"></label></div>
+  <p id="msg" class="err"></p>
+  <button>Register</button>
+</form>
+<h4>To-do list</h4>
+<input id="todo" placeholder="Add a task, press Enter"><ul id="list"></ul>
+<script>
+ document.getElementById('reg').addEventListener('submit', e => {
+   e.preventDefault();
+   const errors = [];
+   const u = document.getElementById('u').value.trim();
+   const m = document.getElementById('m').value.trim();
+   const a = Number(document.getElementById('a').value);
+   if (u.length < 3) errors.push('Username must be at least 3 characters.');
+   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)) errors.push('Enter a valid email address.');
+   if (!Number.isInteger(a) || a < 16 || a > 99) errors.push('Age must be a whole number from 16 to 99.');
+   const msg = document.getElementById('msg');
+   if (errors.length) { msg.className='err'; msg.textContent = errors.join(' '); }
+   else { msg.className='ok'; msg.textContent = 'Valid. This is where the data would be sent to the server.'; }
+ });
+ document.getElementById('todo').addEventListener('keydown', e => {
+   if (e.key !== 'Enter') return;
+   const t = e.target.value.trim(); if (!t) return;
+   const li = document.createElement('li');
+   li.textContent = t; li.title = 'Click to remove';
+   li.addEventListener('click', () => li.remove());
+   document.getElementById('list').appendChild(li); e.target.value = '';
+ });
+</script>
+
+<p style="font:14px Arial;margin:14px"><a href="../index.html">&larr; Back to portfolio</a></p>
+</body></html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Bootstrap example</title></head>
+<body>
+
+<link href="../assets/bootstrap/bootstrap.min.css" rel="stylesheet">
+<nav class="navbar navbar-expand-md navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand" href="#">Bootstrap demo</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav" aria-label="Toggle menu">
+      <span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Events</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<div class="container my-3">
+  <div class="row g-3">
+    <div class="col-12 col-md-6 col-lg-4"><div class="card h-100"><div class="card-body">
+      <h5 class="card-title">Grid</h5><p class="card-text">12-column layout.</p>
+      <a href="#" class="btn btn-primary">Primary</a></div></div></div>
+    <div class="col-12 col-md-6 col-lg-4"><div class="card h-100"><div class="card-body">
+      <h5 class="card-title">Components</h5><p class="card-text">Navbar, cards, buttons.</p>
+      <a href="#" class="btn btn-outline-secondary">Outline</a></div></div></div>
+    <div class="col-12 col-md-12 col-lg-4"><div class="card h-100"><div class="card-body">
+      <h5 class="card-title">Modal</h5><p class="card-text">Opens with no custom JavaScript.</p>
+      <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#m">Open modal</button></div></div></div>
+  </div>
+</div>
+<div class="modal fade" id="m" tabindex="-1"><div class="modal-dialog"><div class="modal-content">
+  <div class="modal-header"><h5 class="modal-title">Hello</h5>
+    <button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+  <div class="modal-body">Built entirely from Bootstrap classes.</div></div></div></div>
+<script src="../assets/bootstrap/bootstrap.bundle.min.js"></script>
+
+<p style="font:14px Arial;margin:14px"><a href="../index.html">&larr; Back to portfolio</a></p>
+</body></html>

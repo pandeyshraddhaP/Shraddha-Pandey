@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CSS example</title></head>
+<body>
+
+<style>
+ body{font-family:Arial,sans-serif;margin:10px}
+ #box{display:flex;flex-direction:row;gap:8px;background:#eef2f4;padding:10px;transition:all .2s}
+ #box div{background:#0f766e;color:#fff;padding:.6rem 1rem;border-radius:4px}
+ pre{background:#f2f4f5;padding:8px;font-size:13px}
+ @media (max-width:500px){ button{display:block;margin:4px 0} }
+</style>
+<p>
+ <button onclick="d('row')">row</button>
+ <button onclick="d('column')">column</button>
+ <button onclick="d('row-reverse')">row-reverse</button>
+</p>
+<p>gap <input type="range" id="gap" min="0" max="40" value="8" oninput="g()">
+   radius <input type="range" id="rad" min="0" max="30" value="4" oninput="r()"></p>
+<div id="box"><div>One</div><div>Two</div><div>Three</div></div>
+<pre id="out"></pre>
+<script>
+ const box=document.getElementById('box'), out=document.getElementById('out');
+ function show(){
+   out.textContent='#box { display:flex;\n  flex-direction:'+box.style.flexDirection+
+   ';\n  gap:'+document.getElementById('gap').value+'px; }\n#box div { border-radius:'+
+   document.getElementById('rad').value+'px; }';
+ }
+ function d(v){box.style.flexDirection=v;show()}
+ function g(){box.style.gap=document.getElementById('gap').value+'px';show()}
+ function r(){const v=document.getElementById('rad').value+'px';
+   box.querySelectorAll('div').forEach(x=>x.style.borderRadius=v);show()}
+ box.style.flexDirection='row';show();
+</script>
+
+<p style="font:14px Arial;margin:14px"><a href="../index.html">&larr; Back to portfolio</a></p>
+</body></html>
